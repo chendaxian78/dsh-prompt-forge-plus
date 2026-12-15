@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, basename } from "node:path";
 import { internals } from "../lib/index.js";
 
 const cfg = { useConversationContext: true, useProjectContext: true, contextTurns: 6, preferSessionModel: true };
@@ -42,7 +42,7 @@ test("collectContext reads recent messages and the project", () => {
   assert.match(packet.text, /会话上下文（最近 2 条）/);
   assert.match(packet.text, /用户：这个接口报 500/);
   assert.match(packet.text, /AI：先看日志/);
-  assert.equal(packet.project.name, root.split("/").pop());
+  assert.equal(packet.project.name, basename(root));
   assert.equal(packet.project.agents, true);
   assert.match(packet.text, /向后兼容/);
 });

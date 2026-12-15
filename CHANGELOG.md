@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0
+
+- 适配 DSH 0.3.0-rc.2（当前 `@deepseek-ai/dsh` 的 latest / next 两个 dist-tag）：客户端半边与宿主半边都已在 0.3.0-rc.2 的 web profile 上实跑验证。
+- `dsh.client.inject` 换成真实依赖集：`dsh-client-ui-conversation`（插槽归属）、`dsh-client-ui-renderer`（`ctx.slots` 提供方）、`dsh-client-ui-model-selection`（`ctx.modelDirectories` 提供方）、`dsh-client-ui-slots`。原清单里的 `@deepseek-ai/dsh-client-runtime` 在 0.3.0 的 `__DSH_BOOT__.entries` 里已不存在，属于无效声明。
+- 声明 `engines.dsh`：`>=0.2.1-rc.2 <0.4.0`。DSH 0.3 的插件管理器会按 `engines.dsh` 或 peer range 校验兼容性，缺声明时行为不确定，现在显式给出。
+- 新增挂载标记 `globalThis.__dshPromptForgePlus`（`{ slot, mountedAt }`）：客户端插件挂载成功才写入，用于在浏览器控制台判断“按钮没出来”是没装、没加载还是没渲染。
+- 修 `test/context.test.mjs` 的跨平台断言：`root.split("/").pop()` 在 Windows 反斜杠路径下取不到目录名，改为 `path.basename(root)`。单测 40/40 全过（此前 Windows 上 39/40）。
+- 验证记录（0.3.0-rc.2 + Node 24.22.3，web profile，Chromium 146 无头）：
+  - `__DSH_BOOT__.entries` 含 `dsh-prompt-forge-plus`；
+  - 页面加载后 `window.__dshPromptForgePlus.slot === "dsh-prompt-forge-plus"`，样式表注入成功，说明 `apply()` 与 `ctx.slots.register("conversation.input.right")` 均未抛错；
+  - `POST /prompt-forge-plus/optimize` 带会话 cookie 返回 `400 {"ok":false,"error":"草稿为空"}`，说明宿主 `webServer.register` 路由在 0.3.0 正常挂载。
+  - 未覆盖：会话内的按钮视觉与点击链路（需要已配置模型的工作区会话），仍需在桌面端实机点一次。
+
 ## 0.8.1
 
 - 新增返工模式：用户指出上一版不符合某项既定规范时，不再当成新任务重写。

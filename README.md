@@ -99,14 +99,24 @@ https://chendaxian78.github.io/dsh-prompt-forge-plus/index.json
 
 > **改名说明**：本插件原名 `dsh-prompt-forge`，因 npm 同名包已被他人占用，现改为 `dsh-prompt-forge-plus`。如果你装过旧版，请在 Plugins 页卸载 `dsh-prompt-forge`，再装 `dsh-prompt-forge-plus`；两者运行时标识与接口路径都已分开，但没必要同时保留。
 
-### DSH Desktop（桌面版，v0.8.1 适配）
+### 版本兼容（v0.9.0）
+
+| 客户端 | 状态 | 依据 |
+| --- | --- | --- |
+| DSH 0.3.0-rc.2（`@deepseek-ai/dsh` 当前 latest / next） | 已实跑 | web profile 启动、客户端插件挂载、`/prompt-forge-plus/optimize` 路由返回均通过 |
+| DSH 0.2.1-rc.2 ~ 0.2.3 | 应可用 | 用到的 `ctx.slots`、`useInput`/`inputActions`、`ctx.sessions`、`ctx.llm`、`webServer.register` 在 0.2.3 与 0.3.0 两个版本里都存在；未逐版实跑 |
+| DSH ≤0.2.0 | 未验证 | 插槽 `conversation.input.right` 与 `dsh.client` 清单的早期形态未核对 |
+
+`package.json` 里已声明 `engines.dsh: ">=0.2.1-rc.2 <0.4.0"`。0.3 的插件管理器按这个范围校验，超出范围会被要求显式确认，所以不要随手改宽。
+
+### DSH Desktop（桌面版，v0.9.0 适配）
 
 1. 先启动一次 DSH Desktop，让它生成 `$DSH_HOME/profiles/desktop`，然后**完全退出**（含托盘/菜单栏驻留）。
 2. 先在 Desktop 菜单 **Manage dsh Command…** 安装命令行（macOS 在应用菜单，Windows 在 Application 菜单，紧邻 Check for Updates…），新开终端确认 `dsh --version`。必须用 Desktop 安装的 CLI，npm 全局装的那个改不了 desktop profile。然后：
 
 ```bash
 # 从 Release 下载后
-dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.8.1.tgz
+dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.9.0.tgz
 ```
 
 没有 tgz 时也可以从源码打包：
@@ -115,7 +125,7 @@ dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.8.1.tgz
 git clone https://github.com/chendaxian78/dsh-prompt-forge-plus.git
 cd dsh-prompt-forge-plus
 npm pack
-dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.8.1.tgz
+dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.9.0.tgz
 ```
 
 3. 重新打开 Desktop。输入框右侧出现 ✨ 即加载成功。
@@ -129,11 +139,11 @@ dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.8.1.tgz
 git clone https://github.com/chendaxian78/dsh-prompt-forge-plus.git
 cd dsh-prompt-forge-plus
 npm pack
-dsh plugin --profile web add ./dsh-prompt-forge-plus-0.8.1.tgz
+dsh plugin --profile web add ./dsh-prompt-forge-plus-0.9.0.tgz
 dsh web
 ```
 
-也可以从 [Releases](https://github.com/chendaxian78/dsh-prompt-forge-plus/releases) 下载 `dsh-prompt-forge-plus-0.8.1.tgz`，直接执行最后两行。
+也可以从 [Releases](https://github.com/chendaxian78/dsh-prompt-forge-plus/releases) 下载 `dsh-prompt-forge-plus-0.9.0.tgz`，直接执行最后两行。
 
 装完刷新页面，输入框右侧工具区（发送按钮左边）会出现 ✨。卸载后按钮和提示条一起消失。
 
@@ -237,6 +247,17 @@ Web 改完重启 `dsh web`；Desktop 改完**完全退出应用再重开**（含
 - 上下文会随请求发给会话当前模型所属的 provider，与用户在该会话正常发消息的信任边界一致。
 - 没有设置页。模型路由与阈值走 profile 配置；这是有意的取舍。
 - 优化稿是建议稿：模型仍可能写出你没给的信息，提示条里的「自动检查」会点名，但最终由你确认。
+
+## 确认插件是否加载（v0.9.0）
+
+浏览器开发者工具 Console 里输入：
+
+```js
+window.__dshPromptForgePlus
+```
+
+- 返回 `{ slot: "dsh-prompt-forge-plus", mountedAt: … }`：客户端半边已挂载，✨ 不显示就是渲染层问题（没进会话、被 CSS 挤掉）。
+- 返回 `undefined`：插件没被加载。先查 profile 里是否装进了正确的名字（desktop / web 两个 profile 分开），再看宿主日志有没有 `dsh-prompt-forge-plus` 的加载失败。
 
 ## 桌面端排查
 
