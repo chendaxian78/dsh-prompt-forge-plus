@@ -79,6 +79,20 @@
 
 提示条详情会写明这次是哪一档。
 
+## 在市场里装（v0.8.1 起）
+
+DSH 的「发现」不内置任何索引源——**官方市场就是一个索引文件，谁都能发**。本仓库自带一份，放在 GitHub Pages 上：
+
+```
+https://chendaxian78.github.io/dsh-prompt-forge-plus/index.json
+```
+
+打开方式：**插件 → 实验性插件 → 自定义插件索引**（打开开关）→ **发现 → 添加索引源** → 粘贴上面这个地址。之后卡片上有版本、`安装` 直接写进当前 profile，不用记命令。
+
+索引由 `scripts/build-index.mjs` 生成，格式用官方 `@deepseek-ai/dsh-plugin-market-index` 的 `parseMarketIndex` 校验过（`npm run verify:index`），安装 spec 就是 `git+https://github.com/chendaxian78/dsh-prompt-forge-plus.git#<commit>`。发布新版本后 `.github/workflows/market-index.yml` 会自动把索引指到新提交。
+
+社区目录按主题自动收录：仓库已打 `dsh-plugin` 主题、`package.json` 已带 `dsh-plugin` 关键词，配置了 `dsh.bundle`，[dshai.org](https://dshai.org/submit)、[dsplugin.app](https://dsplugin.app/)、[dsh.so](https://www.dsh.so/dsh-plugins/) 的采集器会按天扫描。
+
 ## 装
 
 先选你跑的形态。**Web 与 Desktop 是两个独立 profile，装错地方按钮不会出现。**
