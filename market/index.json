@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "title": {
+    "en": "chendaxian78 plugins",
+    "zh": "chendaxian78 插件"
+  },
+  "description": {
+    "en": "Small, opinionated DSH plugins by chendaxian78.",
+    "zh": "chendaxian78 自用的 DSH 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "prompts": {
+        "title": {
+          "en": "Prompting",
+          "zh": "提示词"
+        }
+      }
+    },
+    "labels": {
+      "composer": {
+        "title": {
+          "en": "Composer",
+          "zh": "输入框"
+        }
+      },
+      "chinese": {
+        "title": {
+          "en": "Chinese-first",
+          "zh": "中文优先"
+        }
+      },
+      "context-aware": {
+        "title": {
+          "en": "Context aware",
+          "zh": "读上下文"
+        }
+      }
+    },
+    "sortKeys": {
+      "npm_weekly_downloads": {
+        "title": {
+          "en": "Weekly downloads",
+          "zh": "周下载"
+        },
+        "order": "desc"
+      },
+      "github_stars": {
+        "title": {
+          "en": "GitHub stars",
+          "zh": "GitHub 星标"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-prompt-forge-plus",
+      "title": {
+        "en": "Prompt Forge",
+        "zh": "提示词锻造"
+      },
+      "description": {
+        "en": "One click in the composer: rewrite a short draft into a complete requirement, using the session history, the project and the model you are about to send to.",
+        "zh": "输入框里一键把短草稿改写成完整需求：读会话上下文、项目上下文，用你即将发送的那款模型。返工、纠偏、追问都按需处理。"
+      },
+      "icon": "icons/dsh-prompt-forge-plus.svg",
+      "author": "chendaxian78",
+      "homepage": "https://github.com/chendaxian78/dsh-prompt-forge-plus#readme",
+      "repository": {
+        "url": "https://github.com/chendaxian78/dsh-prompt-forge-plus"
+      },
+      "metadata": {
+        "category": "prompts",
+        "labels": [
+          "composer",
+          "chinese",
+          "context-aware"
+        ],
+        "sortKeys": {
+          "npm_weekly_downloads": null,
+          "github_stars": 0
+        }
+      },
+      "versions": [
+        {
+          "version": "0.8.1",
+          "publishTimestamp": 1796998188,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/chendaxian78/dsh-prompt-forge-plus",
+            "commit": "152e68f51b959523e28ca4762cf19525a40bfee8"
+          }
+        }
+      ]
+    }
+  ]
+}
