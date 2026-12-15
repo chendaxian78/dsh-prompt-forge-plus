@@ -93,7 +93,12 @@ const plugins = [
     metadata: {
       category: "prompts",
       labels: ["composer", "chinese", "context-aware"],
-      sortKeys: { npm_weekly_downloads: weekly, github_stars: stars },
+      /* The validator wants a finite number when the key is present, so an
+       * unavailable metric is omitted rather than sent as null. */
+      sortKeys: {
+        ...(typeof weekly === "number" ? { npm_weekly_downloads: weekly } : {}),
+        ...(typeof stars === "number" ? { github_stars: stars } : {}),
+      },
     },
     versions,
   },
@@ -128,7 +133,7 @@ writeFileSync(join(OUT, "index.json"), `${JSON.stringify(index, null, 2)}\n`, "u
 writeFileSync(join(OUT, ".nojekyll"), "", "utf8");
 
 const v = versions[0];
-console.log(`wrote market/index.json — ${pkg.name}@${v.version} via ${v.source.type}` +
+console.log(`wrote docs/index.json — ${pkg.name}@${v.version} via ${v.source.type}` +
   `${useGit ? ` (${v.source.commit.slice(0, 7)})` : ""}` +
   `${weekly === null ? "" : `, ${weekly} weekly downloads`}` +
   `${stars === null ? "" : `, ${stars} stars`}`);

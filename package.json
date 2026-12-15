@@ -40,7 +40,9 @@
     }
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "verify:index": "node scripts/verify-index.mjs",
+    "build:index": "node scripts/build-index.mjs"
   },
   "repository": {
     "type": "git",
@@ -60,5 +62,8 @@
   "publishConfig": {
     "access": "public",
     "provenance": false
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "^0.2.1-alpha.4"
   }
 }
