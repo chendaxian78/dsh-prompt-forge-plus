@@ -78,16 +78,18 @@
           "chinese",
           "context-aware"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "github_stars": 0
+        }
       },
       "versions": [
         {
           "version": "0.9.0",
-          "publishTimestamp": 1797313477,
+          "publishTimestamp": 1797313496,
           "source": {
             "type": "git",
             "url": "https://github.com/chendaxian78/dsh-prompt-forge-plus",
-            "commit": "8f84849c4ea73e25cd5d9699515cc9303b1dce5f"
+            "commit": "ac14f0ccb32908cdb37b2db58726c26b9086db3e"
           }
         }
       ]
