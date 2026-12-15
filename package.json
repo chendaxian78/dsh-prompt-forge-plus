@@ -52,5 +52,13 @@
   },
   "engines": {
     "node": ">=24.9"
+  },
+  "author": {
+    "name": "chendaxian78",
+    "url": "https://github.com/chendaxian78"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
   }
 }

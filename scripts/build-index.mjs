@@ -4,7 +4,7 @@
  *   node scripts/build-index.mjs            # npm source, reads live registry
  *   node scripts/build-index.mjs --git      # git source, pinned to HEAD
  *
- * Output: market/index.json, served next to market/icons/ so the relative icon
+ * Output: docs/index.json, served next to docs/icons/ so the relative icon
  * path resolves from any static host. No dependencies: the official generator
  * needs a pnpm monorepo checkout, this does not.
  */
@@ -15,7 +15,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "market");
+const OUT = join(ROOT, "docs");
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const useGit = process.argv.includes("--git");
 
