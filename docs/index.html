@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsh-prompt-forge-plus — 输入框里的提示词锻造</title>
+<meta name="description" content="给 DeepSeek Harness 输入框加一个 ✨ 按钮：把一句话草稿补成 AI 不会理解错的需求，直接写回输入框。支持 DSH 0.2.1–0.3.x。">
+<link rel="icon" href="./icons/dsh-prompt-forge-plus.svg">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --panel: #14171c;
+    --line: #262b33;
+    --text: #e7e9ee;
+    --muted: #9aa3b2;
+    --accent: #7cc4ff;
+    --accent-2: #9b8cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 15% -10%, #1a2230 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 72px 24px 96px; }
+  header { display: flex; gap: 18px; align-items: center; margin-bottom: 14px; }
+  header img { width: 56px; height: 56px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0; letter-spacing: -0.5px; }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+  .lead { font-size: 19px; margin: 26px 0 8px; }
+  .lead b { color: #fff; }
+  .en { color: var(--muted); font-size: 15px; margin: 0 0 44px; }
+  h2 { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 52px 0 16px; font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card h3 span { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  pre {
+    background: #0a0c0f; border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; overflow-x: auto; margin: 0;
+    font: 13.5px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #d6dae2;
+  }
+  pre + pre { margin-top: 10px; }
+  .pathlabel { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  code.inline { background: #1b1f26; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .ok { color: #7ee2a8; }
+  .warn { color: #ffcf70; }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 18px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="./icons/dsh-prompt-forge-plus.svg" alt="">
+    <div>
+      <h1>dsh-prompt-forge-plus</h1>
+      <p class="sub">DeepSeek Harness 插件 · MIT · 适配 DSH 0.2.1–0.3.x</p>
+    </div>
+  </header>
+
+  <p class="lead">输入框里多一个 <b>✨</b>：点一下，把一句话草稿补成 <b>AI 不会理解错的需求</b>，直接写回输入框。</p>
+  <p class="en">One click in the composer turns a one-line draft into a complete requirement — written back into the box, no panel, no “here’s what I understood”.</p>
+
+  <h2>它做什么</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>点一下 <span>click</span></h3>
+      <p>读会话上下文与项目上下文，用你即将发送的那款模型改写，结果直接落回草稿。</p>
+    </div>
+    <div class="card">
+      <h3>再点一下 <span>again</span></h3>
+      <p>审美、调性这类没有标准答案的维度换一个方向再给一版；切档读缓存，不再调模型。</p>
+    </div>
+    <div class="card">
+      <h3>长按 <span>long press</span></h3>
+      <p>上滑出菜单单独提要求（再短一点、补上输出格式），下滑随时还原到改写前的原稿。</p>
+    </div>
+  </div>
+
+  <h2>用市场索引装</h2>
+  <p class="pathlabel">DSH 的「发现」页 → 添加索引源，粘贴这一行：</p>
+  <pre>https://chendaxian78.github.io/dsh-prompt-forge-plus/index.json</pre>
+
+  <h2>用命令行装</h2>
+  <p class="pathlabel">桌面版（profile 名是 <code class="inline">desktop</code>）：</p>
+  <pre>dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.9.0.tgz</pre>
+  <p class="pathlabel" style="margin-top:12px">Web（profile 名是 <code class="inline">web</code>）：</p>
+  <pre>dsh plugin --profile web add dsh-prompt-forge-plus</pre>
+
+  <h2>兼容性</h2>
+  <table>
+    <tr><th>客户端</th><th>状态</th></tr>
+    <tr><td>DSH 0.3.0-rc.2</td><td class="ok">已实跑验证</td></tr>
+    <tr><td>DSH 0.2.1-rc.2 ~ 0.2.3</td><td>应可用（未逐版实跑）</td></tr>
+    <tr><td>DSH ≤ 0.2.0</td><td class="warn">未验证</td></tr>
+  </table>
+
+  <footer>
+    <a href="https://github.com/chendaxian78/dsh-prompt-forge-plus">GitHub</a>
+    <a href="https://github.com/chendaxian78/dsh-prompt-forge-plus/releases">Releases</a>
+    <a href="https://github.com/chendaxian78/dsh-prompt-forge-plus/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/chendaxian78/dsh-prompt-forge-plus/issues">Issues</a>
+    <a href="./index.json">指数源 index.json</a>
+  </footer>
+</main>
+</body>
+</html>

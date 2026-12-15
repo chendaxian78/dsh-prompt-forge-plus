@@ -1,5 +1,11 @@
 # dsh-prompt-forge-plus
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.1%E2%80%930.3.x-7cc4ff)](https://github.com/chendaxian78/dsh-prompt-forge-plus/releases)
+[![Market index](https://img.shields.io/badge/market%20index-index.json-9b8cff)](https://chendaxian78.github.io/dsh-prompt-forge-plus/index.json)
+
+**English (short).** A composer plugin for [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/): one ✨ button rewrites your draft into a complete, first-person requirement — using the session history, the project, and the model you are about to send to — and writes it straight back into the input box. Click again for another direction, long-press for a custom instruction or to undo. Verified against DSH 0.3.0-rc.2. Install from the market index `https://chendaxian78.github.io/dsh-prompt-forge-plus/index.json`, or `dsh plugin --profile desktop add ./dsh-prompt-forge-plus-0.9.0.tgz`. MIT.
+
 给 DeepSeek Harness 输入框加一个 ✨ 按钮：点一下，把「一句话草稿」补成「AI 不会理解错的需求」，直接写回输入框。
 
 不写需求分析，也不给你看“我的理解”。它把草稿改写成一条你愿意直接发出去的第一人称消息：该默认的直接写进要求，不留下“待补”让你填；只把真正会影响做法的问题放到末尾，并附上默认答案。
